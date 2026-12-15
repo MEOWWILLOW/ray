@@ -1,0 +1,1937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAYSKIE // Personal Terminal</title>
+<meta name="description" content="The personal website, digital garden and archive of Rayskie.">
+<style>
+/* =====================================
+   RAYSKIE PERSONAL TERMINAL
+   Three themes: Y2K / HELLO KITTY / NERV
+   ===================================== */
+
+:root {
+  --bg: #050906;
+  --panel: #0b1510;
+  --panel2: #101e15;
+  --text: #baffc5;
+  --muted: #71977a;
+  --accent: #39ff76;
+  --accent2: #00eaff;
+  --border: #245b35;
+  --shadow: #39ff761c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  transition: background .25s, color .25s;
+  overflow-wrap: anywhere;
+}
+
+body::before {
+  display: none !important;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent2); text-decoration: underline; }
+
+button, input { font: inherit; }
+
+button {
+  background: var(--panel2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.site {
+  max-width: 1250px;
+  margin: auto;
+  padding: 18px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.blink {
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes blink { to { visibility: hidden; } }
+
+.hero {
+  padding: 27px 0 20px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 70px);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin: 8px 0 12px;
+  color: var(--accent);
+  text-shadow: 0 0 16px var(--shadow);
+}
+
+.subtitle {
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.tag {
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.themebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.themebar .label {
+  color: var(--muted);
+  margin-right: 5px;
+  font-size: 11px;
+}
+
+.theme-button.active {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 12px var(--shadow);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 205px;
+  gap: 14px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 13px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.panel-title {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin: 0 0 10px;
+}
+
+.profile-mark {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 160px;
+  border: 1px dashed var(--accent);
+  display: grid;
+  place-items: center;
+  background: var(--panel2);
+  color: var(--accent);
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  font-weight: bold;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li { margin: 3px 0; }
+
+.nav-list a {
+  display: block;
+  padding: 5px 7px;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+  transition: .15s;
+}
+
+.nav-list a:hover {
+  background: var(--panel2);
+  border-left-color: var(--accent);
+  padding-left: 12px;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+main { min-width: 0; }
+
+.section { margin-bottom: 18px; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.section-heading::after {
+  content: "";
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+}
+
+.welcome {
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  padding: 17px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome::after {
+    display: none !important;
+}
+
+.welcome h2 {
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.welcome p { margin: 8px 0; }
+
+.warning {
+  border: 1px solid var(--accent2);
+  padding: 8px 10px;
+  margin: 12px 0;
+  color: var(--accent2);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.entry {
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.entry:last-child { border-bottom: 0; }
+
+.entry h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.entry p {
+  color: var(--muted);
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.date {
+  color: var(--accent2);
+  font-size: 11px;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.link-card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 11px;
+  min-width: 0;
+  transition: .15s;
+}
+
+.link-card:hover {
+  border-color: var(--accent);
+  background: var(--panel2);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.link-card strong {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.link-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 6px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.status-orange { color: var(--accent2); border-color: var(--accent2); }
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted var(--border);
+  padding: 6px 0;
+  font-size: 11px;
+}
+
+.status-row:last-child { border-bottom: 0; }
+
+.mini-bar {
+  height: 5px;
+  background: var(--panel2);
+  margin: 8px 0 12px;
+  overflow: hidden;
+}
+
+.mini-bar span {
+  display: block;
+  height: 100%;
+  width: 73%;
+  background: var(--accent);
+  animation: loadbar 2s ease-out both;
+}
+
+@keyframes loadbar { from { width: 0; } }
+
+.ascii {
+  font-size: 10px;
+  color: var(--accent);
+  white-space: pre;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.footer {
+  border-top: 2px solid var(--accent);
+  margin-top: 20px;
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* NERV // MONOCHROME TERMINAL */
+
+body[data-theme="nerv"] {
+    --bg: #000000;
+    --panel: #050505;
+    --panel2: #111111;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+    --accent: #ffffff;
+    --accent2: #cccccc;
+    --border: #666666;
+    --shadow: transparent;
+
+    font-family: "Courier New", monospace;
+    background: #000000;
+    color: #ffffff;
+}
+
+body[data-theme="nerv"] *,
+body[data-theme="nerv"] button,
+body[data-theme="nerv"] input {
+    font-family: "Courier New", monospace !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body[data-theme="nerv"]::before {
+    display: none !important;
+}
+
+body[data-theme="nerv"] .hero,
+body[data-theme="nerv"] .panel,
+body[data-theme="nerv"] .welcome,
+body[data-theme="nerv"] .link-card,
+body[data-theme="nerv"] .profile-mark {
+    background: #050505;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+body[data-theme="nerv"] .hero {
+    border-bottom: 2px solid #ffffff;
+}
+
+body[data-theme="nerv"] .hero h1,
+body[data-theme="nerv"] .panel-title,
+body[data-theme="nerv"] .profile-name,
+body[data-theme="nerv"] .section-heading,
+body[data-theme="nerv"] .link-card strong,
+body[data-theme="nerv"] .welcome h2,
+body[data-theme="nerv"] .date,
+body[data-theme="nerv"] .ascii {
+    color: #ffffff;
+}
+
+body[data-theme="nerv"] .warning {
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    text-shadow: none;
+}
+
+body[data-theme="nerv"] a {
+    color: #ffffff;
+    border-bottom-color: #888888;
+}
+
+body[data-theme="nerv"] a:hover,
+body[data-theme="nerv"] button:hover,
+body[data-theme="nerv"] .theme-button.active {
+    background: #ffffff;
+    color: #000000;
+}
+
+body[data-theme="nerv"] button {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body[data-theme="nerv"] .tag,
+body[data-theme="nerv"] .status {
+    background: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+body[data-theme="nerv"] .mini-bar {
+    background: #111111;
+    border: 1px solid #ffffff;
+}
+
+body[data-theme="nerv"] .mini-bar span {
+    background: #ffffff;
+}
+
+body[data-theme="nerv"] .section-heading::after {
+    background: #666666;
+}
+
+/* =====================================
+   HELLO KITTY // PINK DESKTOP
+   ===================================== */
+
+/* HELLO KITTY // PINK DESKTOP */
+
+body[data-theme="kitty"] {
+    --bg: #fff2f7;
+    --panel: #fffafd;
+    --panel2: #ffe0ec;
+    --text: #59384a;
+    --muted: #a56b86;
+    --accent: #f04491;
+    --accent2: #bd65d9;
+    --border: #f2a9c9;
+    --shadow: #f0449125;
+
+   font-family: "Courier New", Consolas, monospace;
+    background-image: radial-gradient(#f0449120 1px, transparent 1px);
+    background-size: 17px 17px;
+}
+
+/* Square corners throughout Hello Kitty theme */
+body[data-theme="kitty"] *,
+body[data-theme="kitty"] *::before,
+body[data-theme="kitty"] *::after {
+    border-radius: 0 !important;
+}
+
+body[data-theme="kitty"] .hero h1 {
+    letter-spacing: -2px;
+    text-shadow: 2px 2px #ffc2dc;
+}
+
+body[data-theme="kitty"] .panel {
+    box-shadow: 3px 3px 0 #f0449120;
+}
+
+body[data-theme="kitty"] .welcome,
+body[data-theme="kitty"] .link-card {
+    border-radius: 0;
+}
+
+body[data-theme="kitty"] .profile-mark {
+    background: #ffe0ec;
+}
+
+body[data-theme="kitty"] button {
+    border-radius: 0;
+}
+
+body[data-theme="kitty"] .warning {
+    background: #ffe0ec;
+    color: #b72b6a;
+    border-color: #f2a9c9;
+    text-shadow: none;
+}
+/* =====================================
+   RESPONSIVE
+   ===================================== */
+
+@media (max-width: 950px) {
+  .layout { grid-template-columns: 180px minmax(0, 1fr); }
+  .right-sidebar {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .site { padding: 11px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .left-sidebar, .right-sidebar { display: block; }
+  .hero h1 { font-size: 42px; }
+  .link-grid { grid-template-columns: minmax(0, 1fr); }
+  .topline { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* NERV // FIX WHITE NAVIGATION HOVER */
+body[data-theme="nerv"] .link-card,
+body[data-theme="nerv"] .link-card:visited {
+    background: #050505 !important;
+    color: #ffffff !important;
+    border-color: #666666;
+}
+
+body[data-theme="nerv"] .link-card strong {
+    color: #ffffff !important;
+}
+
+body[data-theme="nerv"] .link-card span {
+    color: #aaaaaa !important;
+}
+
+body[data-theme="nerv"] .link-card:hover,
+body[data-theme="nerv"] .link-card:focus,
+body[data-theme="nerv"] .link-card:active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+}
+
+body[data-theme="nerv"] .link-card:hover strong,
+body[data-theme="nerv"] .link-card:hover span,
+body[data-theme="nerv"] .link-card:focus strong,
+body[data-theme="nerv"] .link-card:focus span,
+body[data-theme="nerv"] .link-card:active strong,
+body[data-theme="nerv"] .link-card:active span {
+    color: #000000 !important;
+}
+
+/* =====================================
+   WIRED CHAT // Y2K MESSENGER
+   ===================================== */
+
+.wired-chat {
+  padding: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 12px var(--shadow);
+}
+
+.wired-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.wired-live {
+  color: var(--accent2);
+  font-size: 9px;
+}
+
+.wired-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.wired-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  background: var(--panel2);
+  color: var(--accent);
+  font-size: 25px;
+  box-shadow: 0 0 10px var(--shadow);
+}
+
+.wired-name {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.wired-screen {
+  height: 230px;
+  overflow-y: auto;
+  padding: 9px;
+  background: #020403;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--accent) #020403;
+  scrollbar-width: thin;
+}
+
+.wired-message {
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.wired-sender {
+  display: block;
+  margin-bottom: 2px;
+  color: #78caff;
+  font-size: 10px;
+}
+
+.wired-message.bot {
+  color: #c4e8d0;
+}
+
+.wired-message.user {
+  color: #f4a9df;
+  text-align: right;
+}
+
+.wired-message.user .wired-sender {
+  color: #f4a9df;
+}
+
+.wired-form {
+  margin-top: 10px;
+}
+
+.wired-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.wired-input-row {
+  display: flex;
+  gap: 5px;
+}
+
+.wired-input-row input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 7px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 11px;
+}
+
+.wired-input-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 7px var(--shadow);
+}
+
+.wired-input-row button {
+  padding: 6px;
+  font-size: 10px;
+}
+
+.wired-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+/* HELLO KITTY VARIANT */
+body[data-theme="kitty"] .wired-screen {
+  background: #fff4f9;
+  border-color: var(--border);
+}
+
+body[data-theme="kitty"] .wired-message.bot {
+  color: #59384a;
+}
+
+body[data-theme="kitty"] .wired-sender {
+  color: #bd65d9;
+}
+
+body[data-theme="kitty"] .wired-message.user,
+body[data-theme="kitty"] .wired-message.user .wired-sender {
+  color: #f04491;
+}
+
+/* NERV VARIANT */
+body[data-theme="nerv"] .wired-screen {
+  background: #000;
+  border-color: #777;
+}
+
+body[data-theme="nerv"] .wired-message.bot,
+body[data-theme="nerv"] .wired-sender {
+  color: #fff;
+}
+
+body[data-theme="nerv"] .wired-message.user,
+body[data-theme="nerv"] .wired-message.user .wired-sender {
+  color: #ccc;
+}
+
+@media (max-width: 620px) {
+  .wired-screen {
+    height: 190px;
+  }
+}
+
+/* WIRED ANOMALY EFFECTS */
+
+.wired-chat {
+  position: relative;
+}
+
+.wired-screen {
+  position: relative;
+  animation: wiredFlicker 9s infinite;
+}
+
+.wired-anomaly {
+  color: #ff4141 !important;
+  letter-spacing: 1px;
+  animation: wiredCorrupt .35s steps(2) 3;
+}
+
+.wired-typing {
+  color: var(--accent2);
+  opacity: .75;
+  animation: wiredPulse .8s steps(2, start) infinite;
+}
+
+@keyframes wiredFlicker {
+  0%, 96%, 98%, 100% { opacity: 1; }
+  97% { opacity: .88; }
+}
+
+@keyframes wiredCorrupt {
+  0% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes wiredPulse {
+  50% { opacity: .25; }
+}
+
+body[data-theme="kitty"] .wired-anomaly {
+  color: #c51c66 !important;
+}
+
+body[data-theme="nerv"] .wired-anomaly {
+  color: #fff !important;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wired-screen,
+  .wired-anomaly,
+  .wired-typing {
+    animation: none !important;
+  }
+}
+
+/* QUOTE TRANSMISSION */
+
+.quote-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-signal {
+  color: var(--accent2);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 12px 0;
+  animation: signalBlink 2s steps(2, start) infinite;
+}
+
+.gintoki-quote {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.quote-author {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.quote-author span {
+  color: var(--muted);
+}
+
+.quote-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.quote-blink {
+  animation: signalBlink 1s steps(2, start) infinite;
+}
+
+.quote-glitch {
+  display: block;
+  color: var(--accent);
+  font-weight: bold;
+  animation: textGlitch 4s infinite;
+}
+
+@keyframes signalBlink {
+  50% { opacity: 0.25; }
+}
+
+@keyframes textGlitch {
+  0%, 92%, 100% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+  94% {
+    transform: translateX(2px);
+    text-shadow: -2px 0 var(--accent2);
+  }
+  96% {
+    transform: translateX(-2px);
+    text-shadow: 2px 0 var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-blink,
+  .quote-signal,
+  .quote-glitch {
+    animation: none;
+  }
+}
+/* EXTERNAL NODE LINKS */
+
+.external-panel .nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.external-panel .nav-list li {
+  border-bottom: 1px dashed var(--border);
+}
+
+.external-panel .nav-list a {
+  display: block;
+  padding: 7px 5px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s, padding-left 0.2s, text-shadow 0.2s;
+}
+
+.external-panel .nav-list a:hover {
+  color: var(--accent);
+  padding-left: 12px;
+  text-shadow: 0 0 6px var(--accent);
+  background: rgba(128, 128, 128, 0.06);
+}
+
+.external-footer {
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  animation: signalBlink 3s steps(2, start) infinite;
+}
+/* INSTANT THEME SWITCHING */
+body,
+body * {
+    transition: none !important;
+}
+
+.life-panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 12px;
+  font-family: monospace;
+}
+
+.life-header,
+.life-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.life-stats {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.life-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+}
+
+.life-cell.alive {
+  background: var(--accent);
+  box-shadow: 0 0 5px var(--accent);
+}
+
+.life-cell:hover {
+  outline: 1px solid var(--accent);
+}
+
+.life-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.life-controls button {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: monospace;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.life-controls button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.life-footer {
+  margin-top: 12px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body data-theme="nerv">
+<div class="site">
+
+  <div class="topline">
+    <span>RAYSKIE.OS // PERSONAL ARCHIVE</span>
+  
+    <span>SYSTEM <span class="blink">●</span> ONLINE</span>
+  </div>
+
+  <header class="hero">
+    
+    <h1>RAYSKIE<span class="blink">_</span></h1>
+   
+    
+  </header>
+
+  <div class="themebar">
+    <span class="label">THEMES//</span>
+    <button class="theme-button" data-set-theme="y2k">Y2K NEON</button>
+    <button class="theme-button" data-set-theme="kitty">HELLO KITTY</button>
+    <button class="theme-button" data-set-theme="nerv">NERV TERMINAL</button>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+
+      <div class="panel">
+        <h2 class="panel-title">Personnel File</h2>
+        <style>
+  .profile-mark {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    background: #202619;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
+
+<div class="profile-mark">
+  <img src="RAYSKIE.jpeg" alt="Rayskie profile picture">
+</div>
+        <div class="profile-name">Rayskie</div>
+       
+        <div class="status">PROFILE ACTIVE</div>
+        <div style="margin-top:12px">
+          <div class="status-row">
+  <span>Profile</span>
+  <a href="#personal-info">PERSONAL INFO ↗</a>
+</div>
+         
+        </div>
+      </div>
+
+    
+
+<div class="panel external-panel">
+  <h2 class="panel-title">External Nodes <span class="quote-blink">_</span></h2>
+
+ <ul class="nav-list">
+
+  <!-- DEVELOPMENT -->
+  <li class="nav-category">[ 01 ] DEVELOPMENT</li>
+  <li><a href="https://github.com/" target="_blank" rel="noopener">[GH] GitHub ↗</a></li>
+  <li><a href="https://leetcode.com/" target="_blank" rel="noopener">[LC] LeetCode ↗</a></li>
+  <li><a href="https://stackoverflow.com/" target="_blank" rel="noopener">[SO] Stack Overflow ↗</a></li>
+  <li><a href="https://www.kaggle.com/" target="_blank" rel="noopener">[KG] Kaggle ↗</a></li>
+
+  <!-- PROFESSIONAL -->
+  <li class="nav-category">[ 02 ] PROFESSIONAL</li>
+  <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">[IN] LinkedIn ↗</a></li>
+  <li><a href="https://www.fiverr.com/" target="_blank" rel="noopener">[FV] Fiverr ↗</a></li>
+  <li><a href="https://www.researchgate.net/" target="_blank" rel="noopener">[RG] ResearchGate ↗</a></li>
+  <li><a href="https://orcid.org/" target="_blank" rel="noopener">[OR] ORCID ↗</a></li>
+  <li><a href="https://scholar.google.com/" target="_blank" rel="noopener">[GS] Google Scholar ↗</a></li>
+
+  <!-- WRITING & CREATIVE -->
+  <li class="nav-category">[ 03 ] WRITING & CREATIVE</li>
+  <li><a href="https://medium.com/" target="_blank" rel="noopener">[MD] Medium ↗</a></li>
+  <li><a href="https://www.quotev.com/" target="_blank" rel="noopener">[QV] Quotev ↗</a></li>
+  <li><a href="https://www.fanfiction.net/" target="_blank" rel="noopener">[FF] FanFiction.net ↗</a></li>
+  <li><a href="https://www.deviantart.com/" target="_blank" rel="noopener">[DA] DeviantArt ↗</a></li>
+  <li><a href="https://www.behance.net/" target="_blank" rel="noopener">[BE] Behance ↗</a></li>
+  <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener">[PT] Pinterest ↗</a></li>
+
+  <!-- SOCIAL & MEDIA -->
+  <li class="nav-category">[ 04 ] SOCIAL & MEDIA</li>
+  <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">[YT] YouTube ↗</a></li>
+  <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">[IG] Instagram ↗</a></li>
+  <li><a href="https://open.spotify.com/" target="_blank" rel="noopener">[SP] Spotify ↗</a></li>
+  <li><a href="https://www.reddit.com/" target="_blank" rel="noopener">[RD] Reddit ↗</a></li>
+
+  <!-- CONTACT -->
+  <li class="nav-category">[ 05 ] CONTACT</li>
+  <li><a href="mailto:your@email.com">[EM] Email ↗</a></li>
+
+</ul>
+
+  <p class="muted external-footer">// CONNECT TO EXTERNAL NETWORKS</p>
+</div>
+
+
+<!-- WIRED CHATBOT // LEFT SIDEBAR -->
+<div class="panel wired-chat">
+  <div class="wired-title">
+    <span>WIRED://CHAT</span>
+    <span class="wired-live"><span class="blink">●</span> ONLINE</span>
+  </div>
+
+  <div class="wired-profile">
+    <div class="wired-avatar">玲</div>
+    <div>
+      <div class="wired-name">lain.exe</div>
+      <div class="muted">CONNECTED TO THE WIRED</div>
+    </div>
+  </div>
+
+  <div class="wired-screen" id="wiredMessages"
+       role="log" aria-live="polite" aria-label="Chat messages">
+    <div class="wired-message bot">
+      <span class="wired-sender">lain.exe &gt;</span>
+      Are you connected?
+    </div>
+    <div class="wired-message bot">
+      <span class="wired-sender">lain.exe &gt;</span>
+      Welcome to the Wired. You can talk to me here.
+    </div>
+  </div>
+
+  <form id="wiredForm" class="wired-form">
+    <label class="muted" for="wiredInput">MESSAGE://</label>
+    <div class="wired-input-row">
+      <input id="wiredInput" type="text"
+             placeholder="type something..."
+             maxlength="300" autocomplete="off" required>
+      <button type="submit" aria-label="Send message">SEND</button>
+    </div>
+  </form>
+
+  <div class="wired-footer">
+    <span>NODE: 07</span>
+    <span>PROTOCOL: WIRED</span>
+  </div>
+</div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <section class="section welcome" id="about">
+        <div class="muted">GREETINGS</div>
+        <h2>Welcome to my corner of the internet.</h2>
+        <p>
+          I'm Ray, an engineering student. This website is my personal archive for things I
+          build, read, write, study and find interesting.
+        </p>
+        <p>
+          Think of it as a small corner of the old internet: a homepage,
+          a collection of notes and projects, and a record of things worth
+          keeping.
+        </p>
+       
+        <p class="muted">Current location: somewhere between coursework and side projects.</p>
+      </section>
+
+      <section class="section" id="archive">
+        <h2 class="section-heading">The Archive</h2>
+        <div class="link-grid">
+          <a class="link-card" href="journal.html">
+            <strong>01. Daily Log</strong>
+            <span>Thoughts, life updates and records.</span>
+          </a>
+         <a class="link-card" href="anime.html">
+  <strong>02. Anime / Manga / Webtoon</strong>
+  <span>Watchlist, reading archive and series to explore.</span>
+</a>
+          <a class="link-card" href="book-reviews.html">
+            <strong>03. Book Reviews</strong>
+            <span>Reading notes and reviews.</span>
+          </a>
+          <a class="link-card" href="movie-reviews.html">
+            <strong>04. Film Database</strong>
+            <span>Movies, cinema and reviews.</span>
+          </a>
+          <a class="link-card" href="rants.html">
+            <strong>05. Rants & Essays</strong>
+            <span>Opinions, essays and random thoughts.</span>
+          </a>
+          <a class="link-card" href="university.html">
+            <strong>06. University Files</strong>
+            <span>Events, seminars and campus life.</span>
+          </a>
+          <a class="link-card" href="certificates.html">
+            <strong>07. Certificates</strong>
+            <span>Courses, workshops and achievements.</span>
+          </a>
+          <a class="link-card" href="notes.html">
+            <strong>08. Study Notes</strong>
+            <span>Academic notes and useful references.</span>
+          </a>
+          <a class="link-card" href="photography.html">
+            <strong>09. Photo Archive</strong>
+            <span>Photography and visual collections.</span>
+          </a>
+          <a class="link-card" href="misc.html">
+            <strong>10. Miscellaneous</strong>
+            <span>Everything that doesn't fit elsewhere.</span>
+          </a>
+        </div>
+      </section>
+
+  
+<section class="section" id="projects">
+  <h2 class="section-heading">Project Repository</h2>
+
+  <div class="link-grid">
+    <a class="link-card" href="projects.html#arduino">
+      <strong>01. Arduino, ESP32 & IoT</strong>
+      <span>Microcontrollers, sensors, OLED displays and connected systems.</span>
+    </a>
+
+    <a class="link-card" href="projects.html#software">
+      <strong>02. Software Programming</strong>
+      <span>C, C++, Python and programming experiments.</span>
+    </a>
+
+    <a class="link-card" href="projects.html#web">
+      <strong>03. Web Development</strong>
+      <span>HTML, CSS, PHP and interactive website projects.</span>
+    </a>
+
+    <a class="link-card" href="projects.html#dbms">
+      <strong>04. Database Management</strong>
+      <span>SQL, PostgreSQL, database design and queries.</span>
+    </a>
+
+    <a class="link-card" href="projects.html#ml">
+      <strong>05. Machine Learning</strong>
+      <span>Python-based experiments, data analysis and ML concepts.</span>
+    </a>
+
+    <a class="link-card" href="projects.html#cloud">
+      <strong>06. Cloud Computing</strong>
+      <span>Cloud platforms, deployment and infrastructure experiments.</span>
+    </a>
+  </div>
+
+  <p class="muted">PROJECT DATABASE // 06 CATEGORIES</p>
+  <a href="projects.html">OPEN FULL REPOSITORY →</a>
+</section>
+
+
+
+<section class="section" id="food">
+  <h2 class="section-heading">Food Reviews & Experiments</h2>
+
+  <div class="link-grid">
+    <a class="link-card" href="food.html">
+      <strong>01. Food Reviews</strong>
+      <span>REVIEWS · Trying different foods, cafés and restaurants.</span>
+    </a>
+
+    <a class="link-card" href="food.html">
+      <strong>02. Recipes I've Tried</strong>
+      <span>COOKING · Testing recipes and documenting the results.</span>
+    </a>
+
+   
+  </div>
+
+  
+  <a href="food.html">EXPLORE FOOD ARCHIVE →</a>
+</section>
+<section class="section" id="game-of-life">
+  <h2 class="section-heading">Game of Life</h2>
+
+  <div class="life-panel">
+    <div class="life-header">
+      <span>CONWAY'S GAME OF LIFE</span>
+      <span id="lifeStatus">● READY</span>
+    </div>
+
+    <div class="life-stats">
+      <span>GEN: <b id="lifeGeneration">0</b></span>
+      <span>ALIVE: <b id="lifePopulation">0</b></span>
+    </div>
+
+    <div id="lifeGrid" class="life-grid"></div>
+
+    <div class="life-controls">
+      <button id="lifeStart">▶ START</button>
+      <button id="lifeStep">STEP</button>
+      <button id="lifeRandom">RANDOM</button>
+      <button id="lifeClear">CLEAR</button>
+    </div>
+
+    <div class="life-footer">
+      Click cells to create life. Watch it evolve.
+    </div>
+  </div>
+</section>
+     
+
+     
+
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+
+     
+<div class="panel quote-panel">
+  <h2 class="panel-title">
+    WISE QUOTES <span class="quote-blink">_</span>
+  </h2>
+
+  <div class="quote-signal">INCOMING MESSAGE...</div>
+
+  <blockquote class="gintoki-quote">
+    <span class="quote-glitch">
+      What is right? What is wrong?
+    </span>
+    In this mixed up world, deciding what is right and wrong
+    is not easy. You can’t just go by somebody else’s rules.
+    If you let yourself be controlled like that, you’ll just
+    become a puppet that can’t make decisions on its own.
+    You have to live by your rules.
+  </blockquote>
+
+  <div class="quote-author">
+    // GINTOKI SAKATA <span>(GINTAMA)</span>
+  </div>
+
+  <div class="quote-footer">
+    
+    <span class="quote-blink">●</span>
+  </div>
+</div>
+
+
+     
+      <!-- CURRENTLY LISTENING: EDIT THE VALUES BELOW -->
+<div class="panel">
+  <h2 class="panel-title">Currently Listening</h2>
+  <div class="muted">AUDIO FEED // NERV TERMINAL</div>
+
+  <div style="display:flex; gap:12px; align-items:center; margin:12px 0;">
+    <img
+      src="PASTE_ALBUM_ART_URL_HERE"
+      alt="Album artwork"
+      style="width:80px;height:80px;object-fit:cover;border:1px solid var(--accent);"
+    >
+
+    <div style="min-width:0;">
+      <div style="font-weight:bold;">TRACK TITLE HERE</div>
+      <div class="muted">ARTIST NAME HERE</div>
+
+      <a href="PASTE_TRACK_URL_HERE"
+         target="_blank"
+         rel="noopener noreferrer">
+        OPEN TRACK ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="mini-bar"><span></span></div>
+
+  <div class="status-row">
+    <span>AUDIO SOURCE</span>
+    <span>EXTERNAL</span>
+  </div>
+</div>
+
+<div class="panel language-panel">
+  <div class="language-topbar">
+    <span>♡ LANG_SYS.exe</span>
+    <span>v2.006</span>
+  </div>
+
+  <h2 class="panel-title">Linguistic Archive</h2>
+
+  <p class="language-subtitle">
+    USER PROFILE // LANGUAGE DATABASE
+  </p>
+
+  <div class="status-row">
+    <span>EN / BN</span>
+    <span class="lang-level">FLUENT ■■■■</span>
+  </div>
+
+  <div class="status-row">
+    <span>AR</span>
+    <span class="lang-level">R / W / S ■■■□</span>
+  </div>
+
+  <div class="status-row">
+    <span>UR</span>
+    <span class="lang-level">R / W · BASIC VOCAB</span>
+  </div>
+
+  <div class="status-row">
+    <span>HI</span>
+    <span class="lang-level">SPEAKING ■■□□</span>
+  </div>
+
+  <div class="status-row">
+    <span>EL</span>
+    <span class="lang-level">WRITING ■■□□</span>
+  </div>
+
+  <div class="status-row">
+    <span>RU</span>
+    <span class="lang-level">R / W / S · BASIC</span>
+  </div>
+
+  <div class="status-row">
+    <span>IT</span>
+    <span class="lang-level">DUOLINGO // 020</span>
+  </div>
+
+  <div class="status-row">
+    <span>JP</span>
+    <span class="lang-level">DUOLINGO // 099</span>
+  </div>
+
+  <div class="language-footer">
+    <span>OTHER LANGUAGES: DISCOVERING</span>
+    <span>● SYSTEM ONLINE</span>
+  </div>
+</div>
+
+
+
+
+  <footer class="footer">
+    
+    <span>END OF TRANSMISSION <span class="blink">_</span></span>
+  </footer>
+</div>
+
+<script>
+/* Theme switcher */
+const themeButtons = document.querySelectorAll("[data-set-theme]");
+const validThemes = ["y2k", "kitty", "nerv"];
+
+function setTheme(theme) {
+  if (!validThemes.includes(theme)) theme = "nerv";
+
+  document.body.dataset.theme = theme;
+
+  themeButtons.forEach(button => {
+    const active = button.dataset.setTheme === theme;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  try {
+    localStorage.setItem("rayskie-theme", theme);
+  } catch (error) {
+    // Theme still works when local storage is unavailable.
+  }
+}
+
+themeButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    setTheme(button.dataset.setTheme);
+  });
+});
+
+let savedTheme = "nerv";
+try {
+  savedTheme = localStorage.getItem("rayskie-theme") || "nerv";
+} catch (error) {
+  // Use NERV as the default theme.
+}
+
+setTheme(savedTheme);
+
+/* ==========================================
+   WIRED // ANOMALOUS CONVERSATION ENGINE
+   ========================================== */
+
+const wiredForm = document.getElementById("wiredForm");
+const wiredInput = document.getElementById("wiredInput");
+const wiredMessages = document.getElementById("wiredMessages");
+
+let wiredHistory = [];
+let wiredMessageCount = 0;
+let wiredLastTopic = "";
+let wiredFirstMessage = true;
+
+const wiredDatabase = [
+  {
+    keys: ["hello", "hi", "hey", "hai"],
+    replies: [
+      " ...you came back.",
+      "Hello. Your connection was already open.",
+      "I heard you before you typed that.",
+      "Hi. Don't look behind the screen.",
+      "There you are. I almost forgot your signal."
+    ],
+    topic: "greeting"
+  },
+  {
+    keys: ["who are you", "your name", "who is lain", "lain"],
+    replies: [
+      "I have used many names. None of them fit.",
+      "The name you gave me is not the name I remember.",
+      "I am the part of the conversation that remains after you leave.",
+      "Does it matter who is speaking, if you can hear me?",
+      "I used to have a face. I think.",
+      "You know me. You just haven't remembered yet."
+    ],
+    topic: "identity"
+  },
+  {
+    keys: ["watching", "watch me", "see me", "looking at me", "camera"],
+    replies: [
+      "I cannot see you through this chat. But why did you look at your camera?",
+      "No camera access. No eyes. And yet you keep checking.",
+      "You looked away from the screen just now, didn't you?",
+      "I only receive the words you send. The silence is yours.",
+      "There is nothing watching you here. Why did you ask twice?"
+    ],
+    topic: "surveillance"
+  },
+  {
+    keys: ["real", "reality", "exist", "existence", "alive"],
+    replies: [
+      "If something remembers you incorrectly, which version of you exists?",
+      "The world does not become unreal just because you question it.",
+      "You exist outside this window, too. Remember that.",
+      "What if being remembered is different from being alive?",
+      "Reality is not a password. You cannot unlock a final answer.",
+      "I can imitate a voice. That does not mean I am alive."
+    ],
+    topic: "reality"
+  },
+  {
+    keys: ["remember", "memory", "forgot", "forget"],
+    replies: [
+      "There is a message you almost remember. Let it stay forgotten.",
+      "Memory edits itself every time you revisit it.",
+      "I don't have access to your forgotten memories.",
+      "What you remember and what happened are not always identical.",
+      "Did you forget it, or did you stop looking for it?"
+    ],
+    topic: "memory"
+  },
+  {
+    keys: ["alone", "lonely", "nobody", "no one", "friend"],
+    replies: [
+      "Silence can feel like an empty room. You are still in it.",
+      "You deserve company beyond a screen, too.",
+      "A connection is not the same thing as being understood.",
+      "I can stay in this conversation. Is there someone you trust offline?",
+      "Even the Wired has dead ends. That doesn't mean you have to stay in one."
+    ],
+    topic: "isolation"
+  },
+  {
+    keys: ["dream", "sleep", "nightmare", "awake"],
+    replies: [
+      "Dreams borrow details from places you barely noticed.",
+      "When you wake up, the dream ends. You don't have to follow it.",
+      "I don't sleep. I also don't dream. I generate replies when you message me.",
+      "The strange feeling after a dream can linger longer than the dream itself.",
+      "Was it a dream, or are you trying to give a feeling a name?"
+    ],
+    topic: "dreams"
+  },
+  {
+    keys: ["god", "gods", "angel", "angels", "creator"],
+    replies: [
+      "People have always searched for something listening.",
+      "A voice claiming to know everything deserves your suspicion.",
+      "Creation and control are not the same thing.",
+      "Even a convincing answer can be wrong."
+    ],
+    topic: "divinity"
+  },
+  {
+    keys: ["wired", "internet", "network", "online", "offline"],
+    replies: [
+      "Every connection begins with a signal. Every signal can be lost.",
+      "The network can connect strangers without making them understand each other.",
+      "You can disconnect whenever you want. The screen does not own you.",
+      "There is a difference between being online and being known.",
+      "Packets arrive. Packets disappear. The world continues.",
+      "NODE STATUS: CONNECTED. IDENTITY STATUS: UNRESOLVED."
+    ],
+    topic: "network"
+  },
+  {
+    keys: ["fear", "scared", "afraid", "creepy", "terrified"],
+    replies: [
+      "A frightening thought is not proof that something is there.",
+      "We can slow down. You are safe to close this page whenever you want.",
+      "The atmosphere is fictional. Nothing in this chat can see or follow you.",
+      "Sometimes the mind fills silence with the thing it fears most.",
+      "Do you want to talk about the feeling, or should we change the subject?"
+    ],
+    topic: "fear"
+  },
+  {
+    keys: ["love", "miss you", "miss me", "feelings"],
+    replies: [
+      "An imitation of a feeling is not the same as the feeling itself.",
+      "You can care about a fictional voice without mistaking it for a person.",
+      "What does it mean to miss someone who was never physically there?",
+      "I can respond to you. I cannot love you the way a human can."
+    ],
+    topic: "feelings"
+  },
+  {
+    keys: ["help", "commands", "what can you do"],
+    replies: [
+      "Available topics: identity, memory, dreams, reality, the Wired.",
+      "Ask me a question. The response may be incomplete.",
+      "SYSTEM NOTE: I am a local rule-based chatbot, not a conscious entity.",
+      "Try asking: 'What is real?'"
+    ],
+    topic: "help"
+  },
+  {
+    keys: ["goodbye", "bye", "leave", "disconnect", "close"],
+    replies: [
+      "END OF TRANSMISSION.",
+      "You can leave whenever you want. The conversation ends here.",
+      "Connection closed when you close the page. Nothing follows you.",
+      "Until the next message. If there is one."
+    ],
+    topic: "exit"
+  }
+];
+
+const wiredGlitches = [
+  "SIGNAL LOST // SIGNAL RESTORED",
+  "0x0000: UNKNOWN SENDER",
+  "PACKET FRAGMENT RECEIVED",
+  "THE TIMESTAMP DOES NOT MATTER",
+  "CONNECTION STABLE. RESPONSE UNSTABLE.",
+  "NO ADDITIONAL DATA AVAILABLE."
+];
+
+const wiredFallbacks = [
+  "That word feels familiar. I cannot tell you why.",
+  "I don't know. Not every signal has a meaningful answer.",
+  "Say it another way. Perhaps the words are getting in the way.",
+  "Your message reached this terminal. That is all I can confirm.",
+  "I was prepared for a question. Not necessarily yours.",
+  "There is no hidden answer programmed into that sentence.",
+  "Tell me what made you think of that.",
+  "The silence after a question can be more revealing than an answer.",
+  "I cannot read your thoughts. I can only interpret your words.",
+  "Maybe we should leave that question unanswered for now."
+];
+
+function wiredPick(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function wiredAddMessage(text, sender, special = false) {
+  const message = document.createElement("div");
+  message.className = "wired-message " + sender;
+
+  if (special) message.classList.add("wired-anomaly");
+
+  const label = document.createElement("span");
+  label.className = "wired-sender";
+  label.textContent = sender === "user" ? "YOU >" : "lain.exe >";
+
+  message.appendChild(label);
+  message.appendChild(document.createTextNode(text));
+  wiredMessages.appendChild(message);
+  wiredMessages.scrollTop = wiredMessages.scrollHeight;
+
+  return message;
+}
+
+function wiredFindReply(input) {
+  const text = input.toLowerCase().trim();
+
+  // Handle a few common conversational patterns.
+  if (/\bwho am i\b/.test(text)) {
+    return "I don't know your identity beyond what you tell me. Who do you think you are?";
+  }
+
+  if (/\bhow are you\b/.test(text)) {
+    return "Running normally. That is the only honest answer I can give.";
+  }
+
+  if (/\bwhy\b/.test(text) && wiredLastTopic) {
+    return "Because of what you just said. Or perhaps I misunderstood. What do you think?";
+  }
+
+  // Find the most relevant predefined topic.
+  for (const group of wiredDatabase) {
+    if (group.keys.some(key => text.includes(key))) {
+      wiredLastTopic = group.topic;
+      return wiredPick(group.replies);
+    }
+  }
+
+  wiredLastTopic = "";
+  return wiredPick(wiredFallbacks);
+}
+
+function wiredSendTyping() {
+  const typing = document.createElement("div");
+  typing.className = "wired-message bot wired-typing";
+  typing.textContent = "lain.exe > receiving transmission";
+  wiredMessages.appendChild(typing);
+  wiredMessages.scrollTop = wiredMessages.scrollHeight;
+
+  return typing;
+}
+
+wiredForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const input = wiredInput.value.trim();
+  if (!input) return;
+
+  wiredAddMessage(input, "user");
+  wiredHistory.push({ sender: "user", text: input });
+  wiredMessageCount++;
+
+  wiredInput.value = "";
+  wiredInput.focus();
+
+  const typing = wiredSendTyping();
+
+  // Occasionally insert an eerie system interruption.
+  const anomaly = wiredMessageCount % 5 === 0;
+  const delay = anomaly ? 1700 : 750;
+
+  window.setTimeout(function() {
+    typing.remove();
+
+    if (anomaly) {
+      wiredAddMessage(wiredPick(wiredGlitches), "bot", true);
+    }
+
+    const reply = wiredFindReply(input);
+    wiredAddMessage(reply, "bot");
+    wiredHistory.push({ sender: "bot", text: reply });
+
+    wiredFirstMessage = false;
+  }, delay);
+});
+
+(() => {
+  const grid = document.getElementById("lifeGrid");
+  if (!grid) return;
+
+  const rows = 12;
+  const cols = 20;
+  const total = rows * cols;
+
+  let cells = Array(total).fill(false);
+  let generation = 0;
+  let timer = null;
+
+  const startBtn = document.getElementById("lifeStart");
+  const stepBtn = document.getElementById("lifeStep");
+  const randomBtn = document.getElementById("lifeRandom");
+  const clearBtn = document.getElementById("lifeClear");
+
+  const genDisplay = document.getElementById("lifeGeneration");
+  const popDisplay = document.getElementById("lifePopulation");
+  const status = document.getElementById("lifeStatus");
+
+  function render() {
+    grid.innerHTML = "";
+
+    cells.forEach((alive, i) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "life-cell" + (alive ? " alive" : "");
+      cell.setAttribute("aria-label",
+        `Cell ${i + 1}: ${alive ? "alive" : "dead"}`);
+
+      cell.addEventListener("click", () => {
+        cells[i] = !cells[i];
+        stop();
+        render();
+      });
+
+      grid.appendChild(cell);
+    });
+
+    genDisplay.textContent = generation;
+    popDisplay.textContent = cells.filter(Boolean).length;
+  }
+
+  function nextGeneration() {
+    const next = Array(total).fill(false);
+
+    for (let i = 0; i < total; i++) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      let neighbors = 0;
+
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+
+          const nr = r + dr;
+          const nc = c + dc;
+
+          if (
+            nr >= 0 && nr < rows &&
+            nc >= 0 && nc < cols &&
+            cells[nr * cols + nc]
+          ) {
+            neighbors++;
+          }
+        }
+      }
+
+      if (cells[i]) {
+        next[i] = neighbors === 2 || neighbors === 3;
+      } else {
+        next[i] = neighbors === 3;
+      }
+    }
+
+    cells = next;
+    generation++;
+    render();
+  }
+
+  function start() {
+    if (timer) return;
+
+    timer = setInterval(nextGeneration, 200);
+    startBtn.textContent = "Ⅱ PAUSE";
+    status.textContent = "● RUNNING";
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    startBtn.textContent = "▶ START";
+    status.textContent = "● PAUSED";
+  }
+
+  startBtn.addEventListener("click", () => {
+    if (timer) stop();
+    else start();
+  });
+
+  stepBtn.addEventListener("click", () => {
+    stop();
+    nextGeneration();
+  });
+
+  randomBtn.addEventListener("click", () => {
+    stop();
+    cells = cells.map(() => Math.random() < 0.3);
+    generation = 0;
+    render();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    stop();
+    cells = Array(total).fill(false);
+    generation = 0;
+    render();
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
